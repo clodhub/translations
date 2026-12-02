@@ -23,13 +23,13 @@
 <text xml:space="preserve" text-anchor="start" x="42.12" y="-156.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">Component | Example definition</text>
 <text xml:space="preserve" text-anchor="start" x="84.88" y="-146.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">Translations</text>
 <text xml:space="preserve" text-anchor="start" x="37.25" y="-136.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">pkg:clod/com.clodhub/translations</text>
-<text xml:space="preserve" text-anchor="start" x="60.12" y="-126.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">Example version 0.13.0</text>
+<text xml:space="preserve" text-anchor="start" x="60.12" y="-126.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">Example version 0.14.0</text>
 <text xml:space="preserve" text-anchor="start" x="9" y="-98" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#edf2fa">INPUTS</text>
 <text xml:space="preserve" text-anchor="start" x="155.5" y="-98" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#edf2fa">OUTPUTS</text>
 <polygon fill="#222b3a" stroke="none" points="3,-28 3,-88 60,-88 60,-28 3,-28"/>
 <polygon fill="#222b3a" stroke="none" points="61,-28 61,-88 220,-88 220,-28 61,-28"/>
-<text xml:space="preserve" text-anchor="start" x="100" y="-68.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#edf2fa">Translations </text>
-<text xml:space="preserve" text-anchor="start" x="173.5" y="-68.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#65d6ff">●</text>
+<text xml:space="preserve" text-anchor="start" x="106.38" y="-68.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#edf2fa">Language </text>
+<text xml:space="preserve" text-anchor="start" x="167.12" y="-68.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#65d6ff">●</text>
 <text xml:space="preserve" text-anchor="start" x="70" y="-58.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">interface: com.clodhub/language</text>
 <text xml:space="preserve" text-anchor="start" x="122.88" y="-48.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">@ 1.0.0</text>
 <text xml:space="preserve" text-anchor="start" x="107.12" y="-38.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">provided output</text>
@@ -48,8 +48,8 @@
 <text xml:space="preserve" text-anchor="start" x="326.5" y="-98.5" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#edf2fa">INPUTS</text>
 <text xml:space="preserve" text-anchor="start" x="486.5" y="-98.5" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#edf2fa">OUTPUTS</text>
 <polygon fill="#222b3a" stroke="none" points="320.5,-28.5 320.5,-88.5 479.5,-88.5 479.5,-28.5 320.5,-28.5"/>
-<text xml:space="preserve" text-anchor="start" x="359.5" y="-69.1" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#65d6ff">●</text>
-<text xml:space="preserve" text-anchor="start" x="367" y="-69.1" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#edf2fa"> Translations</text>
+<text xml:space="preserve" text-anchor="start" x="365.88" y="-69.1" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#65d6ff">●</text>
+<text xml:space="preserve" text-anchor="start" x="373.38" y="-69.1" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#edf2fa"> Language</text>
 <text xml:space="preserve" text-anchor="start" x="329.5" y="-59" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">interface: com.clodhub/language</text>
 <text xml:space="preserve" text-anchor="start" x="382.38" y="-49" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">@ 1.0.0</text>
 <text xml:space="preserve" text-anchor="start" x="370.38" y="-39" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">required / one</text>

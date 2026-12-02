@@ -1,0 +1,491 @@
+{
+  "name": "translations",
+  "version": "0.14.0",
+  "sourceRevision": "19905b75dbea89fbfd424d67fe26c81aaed0e018",
+  "title": "Translations",
+  "description": "Language selection, text lookup and generated platform resources.",
+  "licence": "Apache-2.0",
+  "licenceFile": "LICENCE",
+  "noticeFile": "NOTICE",
+  "facilities": [
+    {
+      "id": "language",
+      "description": "Language selection and text lookup"
+    },
+    {
+      "id": "resources",
+      "description": "Generated platform text resources"
+    }
+  ],
+  "provides": [
+    {
+      "id": "language",
+      "type": "com.clodhub/language",
+      "version": "1.0.0",
+      "path": "interfaces/language.json"
+    }
+  ],
+  "requires": [],
+  "collect": [
+    {
+      "id": "languages",
+      "type": "string",
+      "grammar": "label",
+      "required": false,
+      "secret": false,
+      "default": "en fr de es"
+    }
+  ],
+  "dependencies": [],
+  "templates": [
+    "implementation/web/languages.ts"
+  ],
+  "tools": {
+    "node": "26.5",
+    "python3": "3.12",
+    "swiftc": "6.4",
+    "kotlinc": "2.4",
+    "java": "26.0"
+  },
+  "platforms": [
+    "web",
+    "apple",
+    "android"
+  ],
+  "helperFolders": [
+    "scripts"
+  ],
+  "modules": {
+    "web": "web/index.ts",
+    "apple": "apple/Sources",
+    "android": "android/src/main/java"
+  },
+  "suites": [
+    {
+      "id": "web",
+      "argv": [
+        "node",
+        "--test",
+        "tests/web.test.ts"
+      ],
+      "fixtures": [
+        "examples/consumer.ts"
+      ],
+      "tools": {
+        "node": "26.5"
+      }
+    },
+    {
+      "id": "resources",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "fixtures": [
+        "tests/fixtures/strings.json"
+      ],
+      "tools": {
+        "python3": "3.12"
+      }
+    },
+    {
+      "id": "apple",
+      "argv": [
+        "python3",
+        "tests/native.py",
+        "apple"
+      ],
+      "fixtures": [
+        "tests/apple/main.swift"
+      ],
+      "scope": "platform",
+      "tools": {
+        "python3": "3.12",
+        "swiftc": "6.4"
+      }
+    },
+    {
+      "id": "android",
+      "argv": [
+        "python3",
+        "tests/native.py",
+        "android"
+      ],
+      "fixtures": [
+        "tests/android/Main.kt"
+      ],
+      "scope": "platform",
+      "tools": {
+        "python3": "3.12",
+        "kotlinc": "2.4",
+        "java": "26.0"
+      }
+    }
+  ],
+  "implements": [
+    {
+      "name": "pkg:clod/com.clodhub/translations-class",
+      "version": "1.1.0",
+      "digest": "513ec237401f805e4b7e93e56be2f8051743f7ce5f4963c81e49782771b09bbc"
+    }
+  ],
+  "text": {
+    "purpose": "Looks up application text and generates native language resources."
+  },
+  "supportedPlatforms": [
+    "android",
+    "ios",
+    "macos",
+    "tvos",
+    "web",
+    "windows"
+  ],
+  "toolchains": {
+    "android": [
+      {
+        "name": "java",
+        "versionRange": ">=17.0.0 <27.0.0",
+        "probe": [
+          "java",
+          "-version"
+        ],
+        "install": {
+          "macos": [
+            "brew",
+            "install",
+            "--cask",
+            "temurin"
+          ],
+          "windows": [
+            "winget",
+            "install",
+            "--exact",
+            "--id",
+            "EclipseAdoptium.Temurin.21.JDK"
+          ],
+          "linux": [
+            "sudo",
+            "apt-get",
+            "install",
+            "--yes",
+            "openjdk-21-jdk"
+          ]
+        },
+        "manual": null
+      },
+      {
+        "name": "sdkmanager",
+        "versionRange": ">=22.0.0 <23.0.0",
+        "probe": [
+          "sdkmanager",
+          "--version"
+        ],
+        "install": {
+          "macos": [
+            "brew",
+            "install",
+            "--cask",
+            "android-commandlinetools"
+          ],
+          "windows": null,
+          "linux": null
+        },
+        "manual": "Install the Android command-line tools 22.0 (version 23 replaces sdkmanager): on Windows and Linux unpack https://dl.google.com/android/repository/commandlinetools-win-15859902_latest.zip (linux in place of win) as cmdline-tools/latest in the SDK folder and put its bin folder on PATH. Set ANDROID_HOME to the SDK folder, then run sdkmanager --licenses, accept every licence, and run sdkmanager \"platform-tools\" \"platforms;android-36\" \"build-tools;36.0.0\"."
+      }
+    ],
+    "ios": [
+      {
+        "name": "xcodebuild",
+        "versionRange": ">=27.0.0 <28.0.0",
+        "probe": [
+          "xcodebuild",
+          "-version"
+        ],
+        "install": {
+          "macos": null,
+          "windows": null,
+          "linux": null
+        },
+        "manual": "Apple targets build only on macOS. Install Xcode 27 from the Mac App Store, open it once, accept the licence and install the iOS and tvOS simulator platforms it offers."
+      },
+      {
+        "name": "xcodegen",
+        "versionRange": ">=2.46.0 <3.0.0",
+        "probe": [
+          "xcodegen",
+          "--version"
+        ],
+        "install": {
+          "macos": [
+            "brew",
+            "install",
+            "xcodegen"
+          ],
+          "windows": null,
+          "linux": null
+        },
+        "manual": null
+      }
+    ],
+    "macos": [
+      {
+        "name": "xcodebuild",
+        "versionRange": ">=27.0.0 <28.0.0",
+        "probe": [
+          "xcodebuild",
+          "-version"
+        ],
+        "install": {
+          "macos": null,
+          "windows": null,
+          "linux": null
+        },
+        "manual": "Apple targets build only on macOS. Install Xcode 27 from the Mac App Store, open it once, accept the licence and install the iOS and tvOS simulator platforms it offers."
+      },
+      {
+        "name": "xcodegen",
+        "versionRange": ">=2.46.0 <3.0.0",
+        "probe": [
+          "xcodegen",
+          "--version"
+        ],
+        "install": {
+          "macos": [
+            "brew",
+            "install",
+            "xcodegen"
+          ],
+          "windows": null,
+          "linux": null
+        },
+        "manual": null
+      }
+    ],
+    "tvos": [
+      {
+        "name": "xcodebuild",
+        "versionRange": ">=27.0.0 <28.0.0",
+        "probe": [
+          "xcodebuild",
+          "-version"
+        ],
+        "install": {
+          "macos": null,
+          "windows": null,
+          "linux": null
+        },
+        "manual": "Apple targets build only on macOS. Install Xcode 27 from the Mac App Store, open it once, accept the licence and install the iOS and tvOS simulator platforms it offers."
+      },
+      {
+        "name": "xcodegen",
+        "versionRange": ">=2.46.0 <3.0.0",
+        "probe": [
+          "xcodegen",
+          "--version"
+        ],
+        "install": {
+          "macos": [
+            "brew",
+            "install",
+            "xcodegen"
+          ],
+          "windows": null,
+          "linux": null
+        },
+        "manual": null
+      }
+    ],
+    "web": [
+      {
+        "name": "node",
+        "versionRange": ">=26.5.0 <27.0.0",
+        "probe": [
+          "node",
+          "--version"
+        ],
+        "install": {
+          "macos": [
+            "brew",
+            "install",
+            "node"
+          ],
+          "windows": [
+            "winget",
+            "install",
+            "--exact",
+            "--id",
+            "OpenJS.NodeJS"
+          ],
+          "linux": null
+        },
+        "manual": "Without the package manager, install Node 26 from nodejs.org (the installer, or the zip or tar archive with its folder put first on PATH); on Linux also from the NodeSource repository."
+      }
+    ],
+    "windows": [
+      {
+        "name": "node",
+        "versionRange": ">=26.5.0 <27.0.0",
+        "probe": [
+          "node",
+          "--version"
+        ],
+        "install": {
+          "macos": [
+            "brew",
+            "install",
+            "node"
+          ],
+          "windows": [
+            "winget",
+            "install",
+            "--exact",
+            "--id",
+            "OpenJS.NodeJS"
+          ],
+          "linux": null
+        },
+        "manual": "Without the package manager, install Node 26 from nodejs.org (the installer, or the zip or tar archive with its folder put first on PATH); on Linux also from the NodeSource repository."
+      }
+    ]
+  },
+  "classes": [
+    {
+      "reference": {
+        "name": "pkg:clod/com.clodhub/translations-class",
+        "version": "1.1.0",
+        "digest": "513ec237401f805e4b7e93e56be2f8051743f7ce5f4963c81e49782771b09bbc"
+      },
+      "descriptor": {
+        "format": 3,
+        "name": "pkg:clod/com.clodhub/translations-class",
+        "version": "1.1.0",
+        "title": "Translations",
+        "summary": "The application's text in several languages with fallback",
+        "category": "presentation/localisation",
+        "presentation": "none",
+        "provides": [
+          {
+            "type": "com.clodhub/language",
+            "version": "1.0.0",
+            "path": "classes/translations-class/language.json",
+            "modules": {
+              "web": [
+                "web/index.ts"
+              ],
+              "android": [
+                "android/src/main/java"
+              ],
+              "ios": [
+                "apple/Sources"
+              ],
+              "macos": [
+                "apple/Sources"
+              ],
+              "tvos": [
+                "apple/Sources"
+              ],
+              "windows": [
+                "web/index.ts"
+              ]
+            }
+          }
+        ],
+        "requires": [],
+        "settings": {
+          "type": "object",
+          "properties": {
+            "languages": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9 -]{0,63}$"
+            }
+          },
+          "required": [
+            "languages"
+          ],
+          "additionalProperties": false
+        },
+        "inventory": [
+          {
+            "path": "classes/translations-class/check.mjs",
+            "digest": "1017ba730b8cb382af2f1f21e595d8ee8696d96ed3e71dde0b3c39c5b06f3e6d"
+          },
+          {
+            "path": "classes/translations-class/language.json",
+            "digest": "f10696826a8d0c05e87fb4e4c50dab32bfb2c45acf031542039b862ccf78c1d9"
+          },
+          {
+            "path": "classes/translations-class/runtime.mjs",
+            "digest": "1d85f0dae92d5c6c859cd48a4211a933718ae3e168554a2b00806183c4b661f0"
+          }
+        ],
+        "verification": [
+          {
+            "id": "shared",
+            "root": "package",
+            "argv": [
+              "node",
+              "classes/translations-class/check.mjs"
+            ],
+            "cwd": ".",
+            "prepare": [],
+            "tools": {
+              "node": "26.5"
+            },
+            "fixtures": [
+              "classes/translations-class/check.mjs"
+            ],
+            "locks": [],
+            "network": false,
+            "timeoutSeconds": 60,
+            "expectedExit": 0,
+            "scope": "required-local",
+            "requirements": []
+          }
+        ]
+      }
+    }
+  ],
+  "upstream": [],
+  "compatibility": {
+    "runtimes": {
+      "node": ">=26.5.0 <27.0.0",
+      "swift": "=6.4.2",
+      "ios": ">=17.0.0",
+      "macos": ">=14.0.0",
+      "tvos": ">=17.0.0",
+      "kotlin": "=2.4.21",
+      "java": ">=17.0.0 <27.0.0",
+      "android": ">=8.0.0"
+    },
+    "frameworks": {},
+    "dependencies": [],
+    "styles": {
+      "scope": "none",
+      "namespaces": [],
+      "conflicts": []
+    }
+  },
+  "maintenance": {
+    "owners": [
+      "Level N Ltd"
+    ],
+    "contact": "https://github.com/clodhub/translations/issues",
+    "repository": "https://github.com/clodhub/translations",
+    "updates": {
+      "source": "https://github.com/clodhub/translations/releases",
+      "strategy": "manual"
+    }
+  },
+  "release": {
+    "channel": "features",
+    "fixes": []
+  },
+  "images": [],
+  "vulnerabilityWaivers": []
+}

@@ -12,11 +12,11 @@
       "kind": "component",
       "status": "example",
       "package": "pkg:clod/com.clodhub/translations",
-      "version": "0.13.0",
+      "version": "0.14.0",
       "ports": [
         {
           "id": "language",
-          "name": "Translations",
+          "name": "Language",
           "direction": "output",
           "kind": "interface",
           "type": "com.clodhub/language",
@@ -43,7 +43,7 @@
       "ports": [
         {
           "id": "language",
-          "name": "Translations",
+          "name": "Language",
           "direction": "input",
           "kind": "interface",
           "type": "com.clodhub/language",
